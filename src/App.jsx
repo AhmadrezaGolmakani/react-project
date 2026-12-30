@@ -5,12 +5,15 @@ const App = () => {
   const [notification, setNotafication] = useState(null);
   let countValue = useRef(0);
   const [numberInput, setNumberInput] = useState(0);
+
   useEffect(() => {
     if (countValue.current % 10 === 0 && countValue.current !== 0) {
       setNotafication(`تبریک! به عدد ${countValue.current} رسیدید`);
       setTimeout(() => {
         setNotafication(null);
       }, 3000);
+    } else if (primeNumber(countValue.current) !== null) {
+      setNotafication(`تبریک! عدد ${countValue.current} یک عدد اول است`);
     }
   }, [count]);
 
@@ -45,6 +48,21 @@ const App = () => {
     countValue.current = value;
     setCount(value);
     setNumberInput("");
+  };
+
+  const primeNumber = (number) => {
+    if (number < 2) return null;
+
+    let isPrime = true;
+
+    for (let i = 2; i < number; i++) {
+      if (number % i === 0) {
+        isPrime = false;
+        break;
+      }
+    }
+
+    return isPrime ? number : null;
   };
 
   return (
